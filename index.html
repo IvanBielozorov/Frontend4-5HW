@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- <link rel="stylesheet" href="./node_modules/basiclightbox/dist/basicLightbox.min.css"/> -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css"
+    />
+    <link rel="stylesheet" href="./css/styles.css" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
+    <script>
+      //   const notyf = new Notyf();
+      //   console.log(notyf);
+      const notyf = new Notyf({
+        duration: 3000,
+        position: {
+          x: "center",
+          y: "center",
+        },
+        types: [
+          {
+            type: "success",
+            background: "green",
+            className: "success",
+            icon: {
+              className: "material-icons",
+              tagName: "i",
+              text: "success",
+            },
+          },
+          {
+            type: "error",
+            background: "indianred",
+            duration: 2000,
+            dismissible: true,
+            className: "error",
+          },
+        ],
+      });
+      notyf.open({
+        type: 'error',
+        message: 'Do not eat too much chocolate'
+      });
+      notyf.open({
+        type: 'success',
+        message: 'JS is the best language'
+      });
+      document.querySelector(".success").addEventListener("click", () => {
+        const notyf = new Notyf({
+          background: "green",
+          duration: 5000,
+          dismissible: true,
+           position: {
+          x: 'center',
+          y: 'center',
+        }
+
+        })
+          notyf.success("Hello js")
+      })
+      document.querySelector(".error").addEventListener("click", () => {
+        const notyf = new Notyf({
+          background: "red",
+          duration: 5000,
+          dismissible: true,
+           position: {
+          x: 'right',
+          y: 'top',
+        }
+
+        })
+          notyf.error("Error")
+      })
+    </script>
+  </body>
+</html>
